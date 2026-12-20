@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import {
   onAuthStateChanged,
@@ -8,6 +8,7 @@ import {
 } from "firebase/auth";
 import { firebaseAuth, googleProvider } from "../firebase";
 import "../styles/cd-manager.css";
+import FilmManager from "./FilmManager";
 
 type CD = {
   id: number;
@@ -17,7 +18,7 @@ type CD = {
 };
 
 type Filter = "all" | "have" | "wanted";
-type CDFields = Omit<CD, "id">;
+type CDFields = Pick<CD, "name" | "artist" | "have">;
 
 const EMPTY_CD: CDFields = { name: "", artist: "", have: false };
 
@@ -41,6 +42,8 @@ async function authenticatedFetch(path: string, init: RequestInit = {}, user?: U
 }
 
 export default function CdManager() {
+  const [tab, setTab] = useState<"cds" | "films">("cds");
+  const request = useCallback((path: string, init?: RequestInit) => authenticatedFetch(path, init), []);
   const [auth, setAuth] = useState<"loading" | "signed-out" | "signed-in">("loading");
   const [cds, setCds] = useState<CD[]>([]);
   const [filter, setFilter] = useState<Filter>("all");
@@ -215,7 +218,8 @@ export default function CdManager() {
         <button className="cd-logout" type="button" onClick={logOut}>Lock</button>
       </header>
 
-      <main className="cd-main">
+      <nav className="catalog-tabs" aria-label="Collections"><button type="button" aria-pressed={tab === "cds"} onClick={() => setTab("cds")}>CDs</button><button type="button" aria-pressed={tab === "films"} onClick={() => setTab("films")}>Films</button></nav>
+      {tab === "films" ? <FilmManager request={request} /> : <main className="cd-main">
         <section className="cd-summary" aria-label="Collection summary">
           <div><strong>{cds.length}</strong><span>Total</span></div>
           <div><strong>{ownedCount}</strong><span>On shelf</span></div>
@@ -280,7 +284,7 @@ export default function CdManager() {
           ))}
         </section>
         {visibleCds.length === 0 && <p className="cd-empty">No CDs match this view.</p>}
-      </main>
+      </main>}
     </div>
   );
 }

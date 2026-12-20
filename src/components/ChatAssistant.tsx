@@ -17,6 +17,7 @@ type ChatAssistantProps = {
 
 type AskResponse = {
   answer?: unknown;
+  rejected?: unknown;
   detail?: unknown;
   visitor_id?: unknown;
   chat_session_id?: unknown;
@@ -208,6 +209,11 @@ export default function ChatAssistant({ intent }: ChatAssistantProps) {
         }),
       });
       const data = (await response.json().catch(() => ({}))) as AskResponse;
+
+      if (data.rejected === true) {
+        window.location.assign("https://soundcloud.com/nenad-kajgana");
+        return;
+      }
 
       if (!response.ok) {
         const detail = typeof data.detail === "string" ? data.detail.trim() : "";

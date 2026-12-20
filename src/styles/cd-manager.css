@@ -361,3 +361,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+.catalog-tabs { display: flex; gap: .75rem; max-width: 1200px; margin: 1.5rem auto 0; padding: 0 1.5rem; }
+.catalog-tabs button { padding: .6rem 1rem; border: 1px solid currentColor; border-radius: .4rem; background: transparent; color: inherit; cursor: pointer; }
+.catalog-tabs button[aria-pressed="true"] { background: #e3f36b; color: #141414; }
+.film-manager-poster { width: 100px; height: auto; border-radius: .3rem; }
+.catalog-attribution { margin: 2rem 0; font-size: .8rem; }

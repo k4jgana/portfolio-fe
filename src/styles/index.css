@@ -2330,3 +2330,6 @@ svg {
     transition-duration: 0.01ms !important;
   }
 }
+
+.site-footer__credits { font-size: .75rem; }
+.site-footer__credits img { width: 100px; height: auto; }

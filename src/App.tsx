@@ -140,7 +140,7 @@ function App() {
               </div>
               <div className="about__links">
                 <a className="text-link" href={portfolio.links.letterboxd.href} target="_blank" rel="noreferrer" aria-label="View Nenad’s Letterboxd profile (opens in a new tab)">See what I’m watching on Letterboxd <ArrowIcon /></a>
-                <button type="button" className="text-link" onClick={() => askAbout("What music is Nenad currently listening to?")}>Ask AI for music recommendations <ArrowIcon /></button>
+                <button type="button" className="text-link" onClick={() => askAbout("Recommend five albums from Nenad’s collection.")}>Ask AI for music recommendations <ArrowIcon /></button>
               </div>
             </div>
           </div>
@@ -267,6 +267,7 @@ function App() {
           <a href={portfolio.links.frontend.href} target="_blank" rel="noreferrer">Frontend source <ArrowIcon /></a>
           <a href={portfolio.links.backend.href} target="_blank" rel="noreferrer">AI backend source <ArrowIcon /></a>
         </nav>
+        <div className="site-footer__credits"><a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer"><img src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="TMDB" width="100" /></a><p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p></div>
         <p className="site-footer__meta">Portfolio snapshot v{portfolio.snapshotVersion} · {portfolio.retrievedAt}</p>
       </footer>
 

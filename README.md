@@ -30,9 +30,10 @@ npm run build
 
 ```sh
 docker build -t portfolio-fe:latest .
-docker run -d --rm -p 8080:80 --name portfolio-fe portfolio-fe:latest
+docker run -d --restart unless-stopped --network portfolio-cd-network \
+  -p 127.0.0.1:8080:80 --name portfolio-fe portfolio-fe:latest
 ```
 
-The private collection page includes CDs and films. Film entries use the same
-Firebase authorization and `/cd-api` proxy as CDs. The frontend container needs
+The private collection page includes CDs and films, with compact posters and film details.
+Film entries use the same Firebase authorization and `/cd-api` proxy as CDs. The frontend container needs
 network access to the backend under the hostname `portfolio-be`.

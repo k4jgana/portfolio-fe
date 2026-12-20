@@ -108,11 +108,11 @@ export default function FilmManager({ request }: { request: (path: string, init?
   }
 
   return <main className="cd-main">
-    <section className="cd-summary" aria-label="Film collection summary">
+    <section className="cd-summary film-summary" aria-label="Film collection summary">
       <div><strong>{films.length}</strong><span>Films</span></div>
       <button type="button" onClick={() => { setEditing(null); setForm({ title: "", year: "", added_date: "" }); setShowForm(!showForm); }}>+ Add film</button>
     </section>
-    {showForm && <form className="cd-form cd-add-form" onSubmit={(event) => void save(event)}>
+    {showForm && <form className="cd-form cd-add-form film-add-form" onSubmit={(event) => void save(event)}>
       <h2>{editing === null ? "Add a film" : "Edit film"}</h2>
       <label>Title<input required maxLength={300} value={form.title} onChange={(event) => setForm({ ...form, title: event.target.value })} /></label>
       <label>Release year<input type="number" min="1888" max="2100" required value={form.year} onChange={(event) => setForm({ ...form, year: event.target.value })} /></label>
@@ -120,14 +120,16 @@ export default function FilmManager({ request }: { request: (path: string, init?
       <div className="cd-form__actions"><button type="button" onClick={() => setShowForm(false)}>Cancel</button><button type="submit" disabled={busy}>Save</button></div>
     </form>}
     {error && <p className="cd-error" role="alert">{error}</p>}
-    <section className="cd-controls" aria-label="Find films">
+    <section className="cd-controls film-controls" aria-label="Find films">
       <label className="cd-search"><span className="cd-sr-only">Search films</span><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search title or director…" /></label>
       <label>Genre <select value={genre} onChange={(event) => setGenre(event.target.value)}><option value="">All genres</option>{genres.map((item) => <option key={item}>{item}</option>)}</select></label>
     </section>
     <p className="cd-results">{visible.length} films shown</p>
-    <section className="cd-grid" aria-label="Film collection">
-      {visible.map((film) => <article className="cd-card" key={film.id}>
-        {film.metadata_json?.poster_path && <img className="film-manager-poster" src={`https://image.tmdb.org/t/p/w185${film.metadata_json.poster_path}`} alt={`${film.title} poster`} loading="lazy" />}
+    <section className="cd-grid film-grid" aria-label="Film collection">
+      {visible.map((film) => <article className="cd-card film-card" key={film.id}>
+        <div className="film-card__poster">
+          {film.metadata_json?.poster_path && <img src={`https://image.tmdb.org/t/p/w185${film.metadata_json.poster_path}`} alt={`${film.title} poster`} loading="lazy" />}
+        </div>
         <div className="cd-card__copy"><h2>{film.title} ({film.year})</h2>
           <p>{film.metadata_json?.directors?.join(", ")}</p>
           <p>{film.metadata_json?.genres?.join(" · ")}</p>
